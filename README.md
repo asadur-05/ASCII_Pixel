@@ -1,15 +1,15 @@
-# ASCII Video Player with Audio 🎬
+# ASCII Video Player 🎬
 
-A Python-based ASCII Video Player that converts normal video frames into ASCII characters and displays them in real time using Pygame. It also plays the original video's audio simultaneously, creating a unique terminal-inspired visual experience.
+A Python-based project that transforms ordinary video into ASCII art in real time. It offers both colourful and black-and-white ASCII video rendering, along with a separate audio playback test.
 
 ## ✨ Features
 
-- **ASCII Video Rendering:** Converts video frames into ASCII characters.
-- **Audio Playback:** Plays extracted audio alongside the ASCII video.
-- **Real-Time Processing:** Uses OpenCV to process video frames.
-- **Brightness Normalization:** Improves the visual appearance of ASCII output.
+- **Color ASCII Video:** Converts video frames into ASCII characters while preserving their original colours.
+- **Black & White ASCII Video:** Converts video frames into grayscale ASCII characters.
+- **Real-Time Processing:** Processes video frames using OpenCV.
+- **Brightness Normalization:** Improves the appearance of ASCII output.
 - **Customizable Resolution:** Adjust the number of ASCII columns.
-- **Keyboard Controls:** Press `ESC` to exit the player.
+- **Audio Testing:** A separate Python script to test audio playback functionality.
 
 ## 🛠️ Technologies Used
 
@@ -24,10 +24,13 @@ A Python-based ASCII Video Player that converts normal video frames into ASCII c
 ```text
 Ascii-Pixel/
 │
-├── eye.mp4          # Original video
-├── audio.wav        # Extracted audio
-├── sound.py         # Main Python application
-└── README.md        # Project documentation
+├── audio.wav          # Extracted audio file
+├── colour_eye.py      # Colorful ASCII video player
+├── eye.mp4            # Original video
+├── eye.py             # Black & white ASCII video player
+├── sound.py           # Audio playback testing
+├── README.md          # Project documentation
+└── .gitignore         # Git ignored files
 ```
 
 ## ⚙️ Installation
@@ -51,7 +54,7 @@ Install FFmpeg to extract audio from the original video.
 
 ### 4. Extract Audio
 
-Run this command in the project directory:
+Run the following command inside the project directory:
 
 ```bash
 ffmpeg -i eye.mp4 -vn -acodec pcm_s16le -ar 44100 -ac 2 audio.wav
@@ -59,37 +62,51 @@ ffmpeg -i eye.mp4 -vn -acodec pcm_s16le -ar 44100 -ac 2 audio.wav
 
 ## ▶️ How to Run
 
-Start the ASCII Video Player:
+### 1. Colorful ASCII Video
+
+```bash
+python colour_eye.py
+```
+
+Displays the video using ASCII characters with original pixel colours.
+
+### 2. Black & White ASCII Video
+
+```bash
+python eye.py
+```
+
+Displays the video using grayscale ASCII characters.
+
+### 3. Audio Test
 
 ```bash
 python sound.py
 ```
 
-The application will display the video as ASCII characters while playing its audio.
-
-Press `ESC` to close the application.
+Runs the separate audio playback test to verify that sound is working.
 
 ## 🎨 ASCII Character Mapping
 
-The application uses the following characters to represent different brightness levels:
+The project uses the following characters to represent different brightness levels:
 
 ```text
  .:-=+*#%@
 ```
 
-Darker pixels are represented by lighter characters, while brighter pixels use denser characters.
+The characters are selected according to the brightness of individual video pixels.
 
 ## 🔧 Customization
 
-You can customize the ASCII output by changing the following settings in `sound.py`:
+You can customize the ASCII output by changing these settings in the Python files:
 
 ```python
 COLS = 140
 ASCII_CHARS = " .:-=+*#%@"
 ```
 
-- `COLS`: Controls the horizontal resolution of the ASCII video.
-- `ASCII_CHARS`: Defines the characters used for brightness mapping.
+- **COLS:** Controls the horizontal resolution of the ASCII video.
+- **ASCII_CHARS:** Defines the characters used for brightness mapping.
 
 ## 📌 Requirements
 
